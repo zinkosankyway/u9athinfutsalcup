@@ -99,6 +99,7 @@ async function login(){const p=prompt('Admin password');if(p===null)return;if(aw
 function hashTool(){if($('#dlg'))return;const d=document.createElement('div');d.id='dlg';d.innerHTML=`<div class="card"><h2 style="margin-top:0">Create password hash</h2><div class="row"><input id="hp" type="password" placeholder="New admin password"></div><div class="row"><button class="btn" id="hg">Generate</button><button class="btn o" id="hc">Close</button></div><textarea id="ho" readonly placeholder="Your hash appears here" style="min-height:70px"></textarea></div>`;document.body.appendChild(d);$('#hc').onclick=()=>d.remove();$('#hg').onclick=async()=>{const p=$('#hp').value;if(p.length<8){msg('Use at least 8 characters.',0);return}$('#ho').value=await hp(p)}}
 // How many upcoming matches to show on the Overview page.
 const NEXT_MATCHES=2;
+const ROUND_NAMES={1:'Opening Match',2:'Second Round',3:'Final Round'};
 // Show a match day alert on the Overview page for matches starting within this many days.
 const ALERT_DAYS=5;
 const KEY='u9tournament';
